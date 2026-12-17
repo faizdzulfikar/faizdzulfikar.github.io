@@ -11,14 +11,19 @@ const rendered = await Promise.all(items.map(async (e) => ({ e, Content: (await 
       <h1>Creative</h1>
       <p>Design, video and editorial work, mostly for health education and student organisations.</p>
     </header>
+    <!-- Rows divided by hairlines, like Projects. An item gains a picture as soon as its image is set in the CMS. -->
     <ul class="works">
       {rendered.map(({ e, Content }) => (
-        <li>
-          {e.data.image
-            ? <img src={e.data.image} alt={e.data.title} loading="lazy" />
-            : <div class="ph" aria-hidden="true"><span>{e.data.kind}</span></div>}
-          <h3>{e.data.link ? <a href={e.data.link}>{e.data.title}</a> : e.data.title}</h3>
-          <p class="meta">{e.data.kind}, {e.data.client}, {e.data.years}</p>
+        <li class:list={['work', { 'has-image': e.data.image }]}>
+          {e.data.image && (
+            <div class="media">
+              <img src={e.data.image} alt={`${e.data.title}: ${e.data.kind.toLowerCase()} work`} loading="lazy" decoding="async" />
+            </div>
+          )}
+          <div class="head">
+            <h2>{e.data.link ? <a href={e.data.link}>{e.data.title}</a> : e.data.title}</h2>
+            <p class="meta">{e.data.kind}, {e.data.client}, <span class="nowrap">{e.data.years}</span></p>
+          </div>
           <div class="desc"><Content /></div>
         </li>
       ))}
@@ -31,35 +36,80 @@ const rendered = await Promise.all(items.map(async (e) => ({ e, Content: (await 
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    gap: 2.5rem 2rem;
+    border-top: 1px solid var(--rule);
   }
 
-  img,
-  .ph {
-    width: 100%;
+  .work {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 0.5rem 2.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .work.has-image {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    grid-template-areas:
+      'media head'
+      'media desc';
+  }
+
+  .has-image .media {
+    grid-area: media;
+  }
+
+  .has-image .head {
+    grid-area: head;
+  }
+
+  .has-image .desc {
+    grid-area: desc;
+  }
+
+  .media {
     aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 4px;
-    margin-bottom: 1rem;
-  }
-
-  .ph {
-    display: grid;
-    place-items: center;
     background: var(--bg-raised);
     border: 1px solid var(--rule);
-    color: var(--muted);
-    font-style: italic;
-    font-size: 1.5rem;
+    overflow: hidden;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  h2 {
+    font-size: 1.1875rem;
   }
 
   .meta {
-    margin: 0.3rem 0 0.5rem;
+    margin: 0.3rem 0 0;
   }
 
   .desc {
-    font-size: 1rem;
+    max-width: 36rem;
+  }
+
+  .desc :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 44rem) {
+    .work,
+    .work.has-image {
+      grid-template-columns: 1fr;
+      grid-template-areas: none;
+    }
+
+    .has-image .media,
+    .has-image .head,
+    .has-image .desc {
+      grid-area: auto;
+    }
+
+    .media {
+      margin-bottom: 0.5rem;
+    }
   }
 </style>

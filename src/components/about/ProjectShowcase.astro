@@ -1,20 +1,22 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ProjectList from '../ProjectList.astro';
 
 interface Props {
   items: CollectionEntry<'projects'>[];
 }
 const { items } = Astro.props;
+// Picture tiles only make sense once every project has a screenshot; until then use the same rows as the rest of the site.
+const allHaveImages = items.length > 0 && items.every((p) => p.data.image);
 ---
-{items.length > 0 && (
+{items.length > 0 && !allHaveImages && <ProjectList items={items} />}
+{allHaveImages && (
   <ul class="showcase">
     {items.map((p, i) => (
       <li class:list={[{ lead: i === 0 }]}>
         <a href={`/projects/${p.id}/`}>
           <div class="shot">
-            {p.data.image
-              ? <img src={p.data.image} alt={`Screenshot of ${p.data.title}`} loading="lazy" decoding="async" />
-              : <span class="ph-title" aria-hidden="true">{p.data.title}</span>}
+            <img src={p.data.image} alt={`Screenshot of ${p.data.title}`} loading="lazy" decoding="async" />
           </div>
           <p class="name">{p.data.title}</p>
           <p class="summary">{p.data.summary}</p>
@@ -69,17 +71,6 @@ const { items } = Astro.props;
     transform: scale(1.02);
   }
 
-  .ph-title {
-    padding: 1.1rem 1.25rem;
-    font-size: clamp(1.4rem, 3vw, 2.25rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    color: var(--muted);
-    transition: color 0.2s;
-  }
-
-  a:hover .ph-title,
   a:hover .name {
     color: var(--accent);
   }

@@ -3,20 +3,23 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Trace from '../components/Trace.astro';
 import ProjectList from '../components/ProjectList.astro';
+import Contact from '../components/Contact.astro';
 import profile from '../data/profile.json';
 
 const featured = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
 const posts = (await getCollection('writing', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+const creative = (await getCollection('creative')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base>
   <section class="hero wrap">
-    <p class="meta role">{profile.title}</p>
     <h1>{profile.name}</h1>
+    <p class="role">{profile.title}</p>
     <Trace />
     <p class="intro">{profile.intro}</p>
+    <p class="sans more-about"><a href="/about/">More about me</a></p>
   </section>
 
   <section class="wrap block now">
@@ -34,6 +37,23 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
     <ProjectList items={featured} />
   </section>
 
+  {creative.length > 0 && (
+    <section class="wrap block">
+      <div class="block-head">
+        <h2>Design and video</h2>
+        <a class="sans more" href="/creative/">All creative work</a>
+      </div>
+      <ul class="works">
+        {creative.map((c) => (
+          <li>
+            <h3>{c.data.link ? <a href={c.data.link}>{c.data.title}</a> : c.data.title}</h3>
+            <p class="meta">{c.data.kind}, {c.data.client}, <span class="nowrap">{c.data.years}</span></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   {posts.length > 0 && (
     <section class="wrap block">
       <div class="block-head">
@@ -50,6 +70,10 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
       </ul>
     </section>
   )}
+
+  <div class="wrap block">
+    <Contact />
+  </div>
 </Base>
 
 <style>
@@ -57,12 +81,51 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
     padding: 4.5rem 0 1rem;
   }
 
-  .role {
+  h1 {
     margin-bottom: 0.75rem;
   }
 
-  h1 {
-    margin-bottom: 1.75rem;
+  /* The role is the claim: set it as a lede under the name, not as small print above it. */
+  .role {
+    margin-bottom: 2rem;
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    max-width: 40ch;
+  }
+
+  .more-about {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .more-about a,
+  .more {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+
+  .works {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .works li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .works h3,
+  .works .meta {
+    margin: 0;
   }
 
   .intro {

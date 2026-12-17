@@ -1,9 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
+import profile from '../data/profile.json';
 ---
 <Base title="Page not found">
   <div class="wrap page-head">
     <h1>Page not found</h1>
-    <p>This page doesn't exist or has moved. Go back to the <a href="/">home page</a>.</p>
+    <p>This page doesn't exist or has moved. These might be what you were looking for:</p>
+    <ul class="ways sans">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a href="/experience/">Experience</a></li>
+      <li><a href={`mailto:${profile.email}`}>Email {profile.email}</a></li>
+    </ul>
   </div>
 </Base>
+
+<style>
+  .ways {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+
+  .ways a {
+    display: inline-block;
+    padding-block: 0.55rem;
+  }
+</style>
