@@ -8,13 +8,12 @@ web
 
 ## Users
 
-- **Primary: selection committees.** Scholarship reviewers (for example LPDP and other master's funders), master's in public health admissions panels, and later cardiology residency selection boards. They arrive from a CV, application form or email link, usually on a laptop, and skim for a few minutes to judge whether Faiz is credible, committed to cardiology and public health, and more than a list of grades. *(Inferred from the stated purpose; specific target programs not yet named.)*
-- **Secondary: professional network.** Supervisors, research collaborators, clinicians and people met through CIMSA or design work, often on a phone from LinkedIn or Instagram, checking what Faiz is doing now.
+- **A broad, general audience.** No single reader group comes first. Visitors include scholarship and master's reviewers, future residency selection boards, supervisors and research collaborators, clinicians, people from CIMSA and design work, and anyone curious who finds the site through LinkedIn, Instagram, ORCID or a search. They arrive on a laptop or a phone and should understand who Faiz is without medical or technical background.
 - **Owner as editor.** Faiz updates content directly through Pages CMS or by editing Markdown with an AI assistant, with coding basics but no engineering background.
 
 ## Product Purpose
 
-A personal portfolio and profile for Faiz Dzulfikar, a general practitioner and cardiology research assistant in Yogyakarta, Indonesia. It exists to support scholarship, master's and residency applications and general personal branding. Success means a reviewer leaves knowing who Faiz is, why the heart and public health, what Faiz has actually built and made, and what kind of person Faiz is outside medicine, then can get in touch or read further.
+A personal portfolio and profile for Faiz Dzulfikar, a general practitioner and cardiology research assistant in Yogyakarta, Indonesia. It exists to support scholarship, master's and residency applications and general personal branding. Success means any visitor leaves knowing who Faiz is, why the heart and public health, what Faiz has actually built and made, and what kind of person Faiz is outside medicine, then can get in touch or read further.
 
 ## Positioning
 
@@ -55,10 +54,10 @@ A doctor who builds the tools the ward and the registry need: a production clini
 
 1. Evidence over adjectives: show the built thing, the role and the outcome instead of claiming qualities.
 2. One coherent story: medicine, public health, software and design read as one path toward cardiology, not separate hobbies.
-3. Respect a reviewer's minute: the essentials (who, now, direction, proof, contact) are reachable fast; depth is there for those who keep reading.
+3. Respect a visitor's minute: the essentials (who, now, direction, proof, contact) are reachable fast; depth is there for those who keep reading.
 4. Privacy by default: patient data, private code and personal contact details never appear.
 5. Faiz can maintain it alone: structure and content stay editable through the CMS without code.
 
 ## Accessibility & Inclusion
 
-No specific standard was set. Baseline: WCAG 2.2 AA contrast and keyboard access, `prefers-reduced-motion` respected (already in `global.css`), readable on phones, since reviewers include non-native English readers. *(Inferred baseline, to confirm.)*
+Required baseline: WCAG 2.2 AA contrast and keyboard access, `prefers-reduced-motion` respected (already in `global.css`), readable on phones and for non-native English readers. *(Confirmed by Faiz, 2026-12-17.)*
