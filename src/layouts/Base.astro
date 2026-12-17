@@ -9,7 +9,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description = profile.intro, image = '/og.png' } = Astro.props;
+const { title, description = profile.description || profile.intro, image = '/og.png' } = Astro.props;
 const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name}, ${profile.title.toLowerCase()}`;
 const path = Astro.url.pathname;
 const nav = [

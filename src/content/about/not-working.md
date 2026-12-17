@@ -1,8 +1,7 @@
 ---
-title: When I'm not working
+title: When I’m not working
 navLabel: Off duty
-eyebrow: Life outside
-subtitle: Family, a band, a film, and a reading habit I'd like back.
+subtitle: Family, a band, a film, and a reading habit I’d like back.
 order: 8
 visible: true
 layout: gallery
@@ -17,12 +16,10 @@ images:
     focus: center
 ---
 
-My ideal day off starts with a run and a gym session, followed by spending time with my family.
+My ideal day off starts with a run and a gym session, followed by time with my family. Quality time matters a lot to me. Sometimes the best part of a day is simply sitting with my parents, talking about whatever comes to mind, or going somewhere together.
 
-Quality time matters a lot to me. Sometimes the best part of a day is simply sitting down with my parents, talking about whatever comes to mind, or going somewhere together.
+I also love films. *TRON: Legacy* is still one of the most memorable films of my younger years, mostly because its visual world felt so extraordinary at the time.
 
-I also love films. *TRON: Legacy* remains one of the most memorable films from my younger years, largely because of how extraordinary its visual world felt at the time.
+Musically, I’m an enthusiastic fan of Lomba Sihir, an Indonesian band. Their energy makes listening to them, especially live, a joy.
 
-Musically, I'm a particularly enthusiastic fan of Lomba Sihir. There's something about their music and energy that makes listening to them, especially live, such a joyful experience.
-
-I'm also trying to become a reader again. There was a time when I could finish ten books in a month. These days, rediscovering that version of myself is a project of its own.
+I’m also trying to become a reader again. There was a time when I could finish ten books in a month. Getting that version of myself back is a project of its own.

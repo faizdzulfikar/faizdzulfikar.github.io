@@ -1,23 +1,15 @@
 ---
 title: Still becoming
 navLabel: Still becoming
-eyebrow: Coda
 order: 10
 visible: true
 layout: closing
 ---
 
-One of my earliest significant disappointments was not getting into the high school I wanted to attend. At the time, it felt like an enormous personal failure.
+One of my first real disappointments was not getting into the high school I wanted. At the time it felt like a huge personal failure. Looking back, it was simply one of many turns that led me somewhere I hadn’t planned to go.
 
-Looking back, it was simply one of many turns that led me somewhere I hadn't planned to go.
+I’ve learned that progress rarely follows a straight line. Plans change, interests shift, and sometimes the things that don’t work out become part of a story that only makes sense much later.
 
-I've learned that progress rarely follows a perfectly straight line. Plans change, interests evolve, and sometimes the things that don't work out become part of a story that makes sense only much later.
+I still have insecurities, unfinished projects, inconsistent habits, and more ambitions than I probably have time for. I’m learning to make peace with that. If something here is useful to you, or you’d like to work on something together, write to me.
 
-I still have insecurities, unfinished projects, inconsistent habits, and more ambitions than I probably have time for.
-
-I'm learning to make peace with that.
-
-This website is not a finished portrait of who I am. It's a collection of my work, interests, experiments, thoughts, and experiences as they continue to evolve.
-
-Part portfolio, part personal journal, part curiosity archive.\
-And, much like everything else in my life, a work in progress.
+This website is a record of what I’ve built, made and thought about so far.

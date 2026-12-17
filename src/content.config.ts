@@ -55,7 +55,7 @@ const cv = defineCollection({
       'Research',
       'Clinical',
       'Education',
-      'Creative and communication',
+      'Design and communication',
       'Organisations',
       'Certificates and presentations',
     ]),

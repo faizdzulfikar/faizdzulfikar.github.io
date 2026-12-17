@@ -14,6 +14,7 @@ content:
       - { name: title, label: Title under your name, type: string }
       - { name: location, label: Location, type: string }
       - { name: intro, label: Home page introduction, type: text }
+      - { name: description, label: Short description for search results and link previews (about 150 characters), type: text }
       - { name: now, label: Now (home page list), type: string, list: true }
       - { name: email, label: Email, type: string }
       - { name: linkedin, label: LinkedIn URL, type: string }
@@ -210,7 +211,7 @@ content:
             - Research
             - Clinical
             - Education
-            - Creative and communication
+            - Design and communication
             - Organisations
             - Certificates and presentations
       - { name: body, label: Details, type: rich-text }

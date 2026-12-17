@@ -1,12 +1,13 @@
 ---
 title: JagaIGD
-summary: A personal decision aid for emergency room shifts, with algorithms and doses tailored to how I work.
-role: Designed and built
+summary: My pocket guide for emergency department shifts, with the algorithms, drug doses and checklists I use most, a few taps away.
+role: Designed and built with AI coding tools
 years: "2026"
-status: Personal use
+status: In use, for my own shifts
 stack: [TypeScript]
 code: Private
-order: 7
+featured: true
+order: 3
 ---
 
-On a busy ER shift, the answer you need is usually in a guideline you can't open fast enough. JagaIGD collects the algorithms, drug doses and checklists I reach for most often into an app that works in a few taps. It's inspired by emergency management courses like ALTEM, and it stays private because its content is written for my own practice.
+The name means "on duty in the emergency department" in Indonesian (IGD, Instalasi Gawat Darurat). On a busy shift, the answer you need is usually in a guideline you can't open fast enough. JagaIGD collects what I reach for most into an app that works in a few taps. It draws on emergency courses such as ALTEM (Acute Life-Threatening Events Management), and it stays private because its content is written for my own practice.

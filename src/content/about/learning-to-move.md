@@ -1,7 +1,6 @@
 ---
 title: Learning to move
 navLabel: Learning to move
-eyebrow: Running and lifting
 subtitle: Not a transformation story. Just a slow change of mind.
 order: 7
 visible: true
@@ -12,27 +11,15 @@ images:
     caption: "Half marathon finish"
     focus: center
 pullQuote:
-  text: "Everyone has their own pace."
+  text: "Not every moment needs to be productive."
 ---
 
-I wasn't a particularly athletic child.
+I wasn’t an athletic child. Physical education in primary school seemed to be almost entirely football, a sport I have never managed to enjoy. Only in middle and high school did I try other sports and find that moving could actually be fun.
 
-Physical education in elementary school seemed to revolve almost entirely around football, a sport I have never managed to enjoy.
+My relationship with my body has been complicated for much of my life. I’ve always been on the heavier side, and for a long time my weight shaped how I saw myself.
 
-It wasn't until middle and high school that I began exploring other sports and discovering that physical activity could actually be enjoyable.
+Today, strength training, running and tennis are important parts of my life. They give me a sense of control over my body, and, more importantly, somewhere to exist outside my professional identity. At the gym I don’t have to think about patients, research, deadlines or career plans. On a long run I can simply move, look around and enjoy being somewhere.
 
-My relationship with my body has been complicated for much of my life. I've always been on the heavier side, and for a long time, my weight influenced how I saw myself.
+I’ve completed half marathons, and one of my current goals is my first full marathon. I’m not sure why running 42.195 kilometres appeals to me so much. Perhaps I want to prove something to myself.
 
-Today, strength training and running are important parts of my life.
-
-They give me a sense of agency over my body, but more importantly, they give me somewhere to exist outside my professional identity.
-
-At the gym, I don't have to think about patients, research, deadlines, or career plans. On a long run, I can simply move, look around, and enjoy being somewhere.
-
-Not every moment needs to be productive.
-
-I've completed half marathons, and one of my current ambitions is to finish my first full marathon. I'm not entirely sure why running 42.195 kilometres appeals to me so much. Perhaps I want to prove something to myself.
-
-Running has also taught me something that extends well beyond exercise: everyone has their own pace.
-
-It's a lesson I occasionally need to remind myself of when I'm comparing my career, progress, or life with someone else's.
+Running has also taught me something that reaches well beyond exercise: everyone has their own pace. I need that reminder whenever I start comparing my career, progress or life with someone else’s.

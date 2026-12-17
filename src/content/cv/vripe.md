@@ -1,9 +1,9 @@
 ---
-title: Visual identity designer
-organization: VRIPE-Health (VR for Interprofessional Education), FK-KMK UGM
+title: Visual Identity Designer
+organization: VRIPE-Health (Virtual Reality for Interprofessional Education), FK-KMK UGM
 period: October – December 2022
 sort: 2022-10-01
-section: Creative and communication
+section: Design and communication
 ---
 
-Designed the logo and Visual Identity Guideline, and supported its intellectual property registration.
+Designed the logo and the visual identity guideline, and supported the programme’s intellectual property registration.

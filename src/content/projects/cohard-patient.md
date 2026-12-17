@@ -1,22 +1,22 @@
 ---
 title: COHARD Patient
-summary: An Android companion app for patients in the COHARD-PH registry to track medications, home measurements and their own health records.
-role: Designed and built
+summary: An Android app for patients in the COHARD-PH registry, to keep track of their medicines, readings taken at home and their own health records.
+role: Designed and built with AI coding tools, for the registry team I work in
 years: "2026"
-status: In development
+status: Built, not yet released
 stack: [Kotlin, Jetpack Compose, Supabase]
 code: Private
 featured: true
 order: 2
 ---
 
-Patients with congenital heart disease and pulmonary hypertension manage a lot between clinic visits: several medications, fluid limits, home measurements, and results from different hospitals.
+Patients with congenital heart disease and pulmonary hypertension have a lot to manage between clinic visits: several medicines, limits on how much they drink, readings taken at home, and results from different hospitals.
 
 COHARD Patient puts that in one app:
 
-- Medication regimens with a dose log
-- Fluid intake and home measurements
-- A personal health record with diagnoses, lab results, procedures and admissions
-- Private document upload, with a full history of corrections
+- Medicine schedules, with a log of every dose taken
+- How much they drink, and the readings they take at home
+- A personal health record with diagnoses, lab results, procedures and hospital stays
+- Private upload of documents such as lab reports, with every correction recorded
 
-Planned next are daily reminders, a portable health passport, and a review workflow so registry staff can verify what patients enter.
+Next come daily reminders, a health summary patients can show at any hospital, and a way for registry staff to check what patients enter.
