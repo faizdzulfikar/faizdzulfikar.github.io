@@ -1,8 +1,7 @@
 ---
 title: The creative side
 navLabel: Creative side
-eyebrow: Design and video
-subtitle: I can't draw. Software let me make things anyway.
+subtitle: From a school arts event in 2016 to posters, videos and visual identities for health programmes.
 order: 6
 visible: true
 layout: gallery
@@ -20,22 +19,14 @@ images:
     caption: "Video work"
     focus: center
 links:
-  - label: Creative work
+  - label: Design and video
     href: /creative/
 ---
 
-I can't draw.
-
-That might be a slightly inconvenient confession for someone whose grandfather was a professor of fine arts and a former dean of the Faculty of Art and Design at Institut Teknologi Bandung.
+I can’t draw, which is slightly inconvenient for someone whose grandfather was a professor of fine arts and a former dean of the Faculty of Art and Design at Institut Teknologi Bandung.
 
 Fortunately, computers exist.
 
-I discovered graphic design and videography during high school, around the time I became involved in a theatrical event called Artday in 2016.
+I found graphic design and video in high school, around a theatre event called Artday in 2016. Digital tools let me express ideas without needing a steady pencil, and the skills grew from there through experiment, observation and a lot of trial and error.
 
-Digital tools gave me a medium through which I could express ideas without needing to be particularly talented with a pencil.
-
-Over time, designing and creating became skills I developed through experimentation, observation, and a lot of trial and error.
-
-I'm particularly drawn to editorial design and minimalism. I appreciate thoughtful typography, clean layouts, visual hierarchy, and designs that communicate without unnecessary noise.
-
-Whether I'm designing a poster, editing a video, or building a website, I enjoy figuring out how something should look, feel, and function.
+I’m drawn to editorial design and minimalism: careful typography, clean layouts, clear hierarchy, and designs that say what they need to without noise. Whether I’m designing a poster, editing a video or building a website, I enjoy working out how something should look, feel and work.

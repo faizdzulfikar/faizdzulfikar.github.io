@@ -2,11 +2,11 @@
   "name": "Faiz Dzulfikar",
   "title": "Medical doctor and research assistant in cardiology",
   "location": "Yogyakarta, Indonesia",
-  "intro": "I'm a medical doctor in Yogyakarta, working as a research assistant in cardiology at Universitas Gadjah Mada and Dr. Sardjito Hospital. Outside the clinic I build software for problems I run into on the ward and in research, design and edit for health campaigns, and spend my mornings at the gym, on a run, or on the tennis court.",
+  "intro": "I’m a doctor who builds software for the problems I meet on the ward and in research. I work as a research assistant in cardiology at Universitas Gadjah Mada (UGM) and Dr. Sardjito Hospital, build with the help of AI coding tools, and design and edit for health campaigns. Most mornings start at the gym, on a run or on the tennis court.",
   "now": [
-    "Research assistant at COHARD-PH, Department of Cardiology and Vascular Medicine, UGM and Dr. Sardjito Hospital",
-    "Building tools for the COHARD-PH registry and its patients",
-    "Preparing for a master's in public health on the way to cardiology"
+    "Research assistant in the COHARD-PH team at UGM and Dr. Sardjito Hospital, which follows patients with congenital heart disease and pulmonary hypertension (high blood pressure in the lungs)",
+    "Building software for that team: a phone app for its patients, and a web platform for the registry",
+    "Preparing for a master’s in public health, as a step towards cardiology"
   ],
   "email": "faizdzulfikar24@gmail.com",
   "linkedin": "https://www.linkedin.com/in/faiz-dzulfikar-52b193113/",
@@ -14,5 +14,6 @@
   "orcid": "https://orcid.org/0009-0004-4287-7297",
   "github": "https://github.com/faizdzulfikar",
   "cvPdf": "",
-  "photo": ""
+  "photo": "",
+  "description": "Faiz Dzulfikar is a doctor and cardiology research assistant in Yogyakarta who builds software for patients and clinicians and designs for health campaigns."
 }

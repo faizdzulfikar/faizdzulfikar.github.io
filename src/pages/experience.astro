@@ -7,7 +7,7 @@ const order = [
   'Research',
   'Clinical',
   'Education',
-  'Creative and communication',
+  'Design and communication',
   'Organisations',
   'Certificates and presentations',
 ] as const;
@@ -27,7 +27,7 @@ const sections = await Promise.all(
   <div class="wrap">
     <header class="page-head">
       <h1>Experience</h1>
-      <p>Clinical work, research, and everything I've done alongside medicine.</p>
+      <p>Where I’ve worked, studied and trained: clinical posts, research, education, design work and certificates.</p>
       {profile.cvPdf && <p class="sans no-print"><a href={profile.cvPdf}>Download CV (PDF)</a></p>}
     </header>
 

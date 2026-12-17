@@ -4,18 +4,18 @@ import Base from '../../layouts/Base.astro';
 import ProjectList from '../../components/ProjectList.astro';
 
 const items = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-// Anything not marked "in development" is already being used.
-const inDev = (s: string) => /development/i.test(s);
+// A status that starts with "In use" means people already use it; everything else is still being built or not yet released.
+const inUse = (s: string) => /^in use/i.test(s);
 const groups = [
-  { title: 'In use', items: items.filter((p) => !inDev(p.data.status)) },
-  { title: 'In development', items: items.filter((p) => inDev(p.data.status)) },
+  { title: 'In use', items: items.filter((p) => inUse(p.data.status)) },
+  { title: 'In the works', items: items.filter((p) => !inUse(p.data.status)) },
 ].filter((g) => g.items.length > 0);
 ---
 <Base title="Projects" description="Clinical and research software built by Faiz Dzulfikar.">
   <div class="wrap">
     <header class="page-head">
       <h1>Projects</h1>
-      <p>Tools I've built for problems I met in clinics, wards and research. Most of them handle patient data, so their code stays private.</p>
+      <p>Software I build for problems I run into as a doctor and researcher. I’m a clinician, not a software engineer, and I build with AI coding tools. Most of these handle patient data, so the code stays private.</p>
     </header>
     {groups.map((g) => (
       <section class="group">

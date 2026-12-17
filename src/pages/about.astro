@@ -64,7 +64,7 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
     )}
 
     <nav class="index" aria-label="On this page">
-      <p class="index-title">In this profile</p>
+      <p class="index-title">Contents</p>
       <ol>
         {navItems.map((it) => (
           <li><a href={`#${it.id}`}><span class="n">{it.number}</span>{it.label}</a></li>

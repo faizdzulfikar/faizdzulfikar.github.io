@@ -1,9 +1,9 @@
 ---
-title: UGM x Halodoc digital health program
+title: UGM × Halodoc Digital Health Programme
 organization: Universitas Gadjah Mada and Halodoc
 period: November – December 2021
 sort: 2021-11-01
-section: Research
+section: Design and communication
 ---
 
-Designed patient journeys for telemedicine to improve access and continuity of care.
+Designed patient journeys for telemedicine with Halodoc, an Indonesian online health service, aiming at easier access and continuity of care.
