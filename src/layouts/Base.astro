@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import '../styles/global.css';
 import profile from '../data/profile.json';
 
@@ -8,7 +9,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description = profile.intro, image } = Astro.props;
+const { title, description = profile.intro, image = '/og.png' } = Astro.props;
 const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name}, ${profile.title.toLowerCase()}`;
 const path = Astro.url.pathname;
 const nav = [
@@ -18,8 +19,11 @@ const nav = [
   { href: '/creative/', label: 'Creative' },
   { href: '/writing/', label: 'Writing' },
 ];
+// Hide Writing from the menu until at least one post is published.
+const hasPosts = (await getCollection('writing', (p) => !p.data.draft)).length > 0;
+const menu = hasPosts ? nav : nav.filter((n) => n.href !== '/writing/');
 const contacts = [
-  { href: `mailto:${profile.email}`, label: 'Email' },
+  { href: `mailto:${profile.email}`, label: profile.email },
   { href: profile.linkedin, label: 'LinkedIn' },
   { href: profile.orcid, label: 'ORCID' },
   { href: profile.instagram, label: 'Instagram' },
@@ -37,6 +41,7 @@ const contacts = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${profile.name}: writing`} href="/rss.xml" />
@@ -51,17 +56,17 @@ const contacts = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header wrap">
       <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>{profile.name}</a>
+      <button class="theme" type="button">
+        <span class="visually-hidden">Switch to </span><span class="to-light">Light</span><span class="to-dark">Dark</span><span class="visually-hidden"> theme</span>
+      </button>
       <nav aria-label="Main">
         <ul>
-          {nav.map((n) => (
+          {menu.map((n) => (
             <li>
               <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
             </li>
           ))}
         </ul>
-        <button class="theme" type="button" aria-label="Switch colour theme">
-          <span class="to-light">Light</span><span class="to-dark">Dark</span>
-        </button>
       </nav>
     </header>
     <main id="main">
@@ -90,12 +95,11 @@ const contacts = [
 
 <style>
   .site-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem 2rem;
-    padding: 1.5rem 0;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.25rem 2rem;
+    padding: 1rem 0;
     border-bottom: 1px solid var(--rule);
   }
 
@@ -103,12 +107,13 @@ const contacts = [
     font-size: 1.25rem;
     font-weight: 500;
     text-decoration: none;
+    padding-block: 0.5rem;
   }
 
   nav {
-    display: flex;
-    align-items: baseline;
-    gap: 1.25rem;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
     font-family: var(--sans);
     font-size: 0.9375rem;
   }
@@ -116,13 +121,16 @@ const contacts = [
   nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.1rem;
+    gap: 0 1.1rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
+  /* Padding gives each link a hit area of about 44px without changing how it looks. */
   nav a {
+    display: block;
+    padding-block: 0.7rem;
     text-decoration: none;
     color: var(--muted);
   }
@@ -139,18 +147,21 @@ const contacts = [
   }
 
   .theme {
+    grid-column: 3;
     font: inherit;
+    font-size: 0.9375rem;
     color: var(--muted);
     background: none;
-    border: 1px solid var(--rule);
+    border: 1px solid var(--muted);
     border-radius: 999px;
-    padding: 0.1rem 0.7rem;
+    min-height: 2.5rem;
+    padding: 0 0.9rem;
     cursor: pointer;
   }
 
   .theme:hover {
     color: var(--text);
-    border-color: var(--muted);
+    border-color: var(--text);
   }
 
   :root[data-theme='dark'] .to-dark,
@@ -160,14 +171,15 @@ const contacts = [
 
   .site-footer {
     border-top: 1px solid var(--rule);
-    padding: 2rem 0 3rem;
+    padding: 1.5rem 0 2.5rem;
   }
 
   .site-footer .wrap {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 1rem 2rem;
+    align-items: center;
+    gap: 0.5rem 2rem;
   }
 
   .sign {
@@ -178,17 +190,39 @@ const contacts = [
   .site-footer ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+    gap: 0 1.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
     font-size: 0.9375rem;
   }
 
+  .site-footer a {
+    display: inline-block;
+    padding-block: 0.65rem;
+  }
+
+  /* Phones: name and theme switch share the top row, the menu runs as one row below. */
   @media (max-width: 40rem) {
+    .site-header {
+      grid-template-columns: 1fr auto;
+      padding-bottom: 0.25rem;
+    }
+
     nav {
-      width: 100%;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: stretch;
+    }
+
+    nav ul {
       justify-content: space-between;
+      gap: 0 0.75rem;
+    }
+
+    .theme {
+      grid-column: 2;
+      grid-row: 1;
     }
   }
 </style>

@@ -3,18 +3,18 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
 export async function getStaticPaths() {
-  const items = await getCollection('projects');
-  return items.map((p) => ({ params: { id: p.id }, props: { p } }));
+  const items = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return items.map((p, i) => ({ params: { id: p.id }, props: { p, next: items[(i + 1) % items.length] } }));
 }
 
-const { p } = Astro.props;
+const { p, next } = Astro.props;
 const { Content } = await render(p);
 const d = p.data;
 ---
 <Base title={d.title} description={d.summary}>
   <article class="wrap">
     <header class="page-head">
-      <p class="meta"><a href="/projects/">Projects</a></p>
+      <p class="meta"><a class="back" href="/projects/">Projects</a></p>
       <h1>{d.title}</h1>
       <p>{d.summary}</p>
     </header>
@@ -33,10 +33,25 @@ const d = p.data;
     <div class="prose">
       <Content />
     </div>
+
+    <nav class="after sans" aria-label="More projects">
+      {next && next.id !== p.id && (
+        <a class="next" href={`/projects/${next.id}/`}>
+          <span class="label">Next project</span>
+          <span class="next-title">{next.data.title}</span>
+        </a>
+      )}
+      <a class="all" href="/projects/">All projects</a>
+    </nav>
   </article>
 </Base>
 
 <style>
+  .back {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+
   .facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
@@ -53,6 +68,45 @@ const d = p.data;
 
   dd {
     margin: 0.15rem 0 0;
+  }
+
+  .after {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem 2rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    max-width: var(--measure);
+  }
+
+  .next {
+    display: grid;
+    gap: 0.2rem;
+    text-decoration: none;
+  }
+
+  .label {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .next-title {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .all {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
   }
 
   .shot {

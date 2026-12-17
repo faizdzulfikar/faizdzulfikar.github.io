@@ -48,6 +48,10 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font-family: var(--body);
@@ -101,8 +105,36 @@ h3 {
   font-size: 1.1875rem;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
 p {
   margin: 0 0 1em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .sans {
@@ -128,6 +160,7 @@ p {
 .skip {
   position: absolute;
   left: -999px;
+  padding: 0.4rem 0.75rem;
 }
 
 .skip:focus {
@@ -135,7 +168,6 @@ p {
   top: 0.75rem;
   background: var(--accent);
   color: var(--accent-ink);
-  padding: 0.4rem 0.75rem;
   font-family: var(--sans);
   z-index: 10;
 }
@@ -157,6 +189,10 @@ p {
 .prose ol {
   padding-left: 1.2em;
   margin: 0 0 1em;
+}
+
+.prose ul {
+  list-style: disc;
 }
 
 .prose li + li {
@@ -190,6 +226,7 @@ p {
 }
 
 main {
+  flex: 1;
   padding-bottom: 5rem;
 }
 
@@ -213,8 +250,16 @@ main {
   }
 
   .site-header nav,
+  .site-header .theme,
   .site-footer,
   .no-print {
     display: none !important;
+  }
+
+  /* Scroll-reveal content must always print, even if it was never scrolled into view. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

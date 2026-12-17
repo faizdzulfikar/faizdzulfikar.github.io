@@ -1,0 +1,57 @@
+---
+// Closing invitation to get in touch. Shows the email address as text so it can be copied.
+import profile from '../data/profile.json';
+
+interface Props {
+  level?: 'h2' | 'h3';
+}
+const { level = 'h2' } = Astro.props;
+const Heading = level;
+const others = [
+  { href: profile.linkedin, label: 'LinkedIn' },
+  { href: profile.orcid, label: 'ORCID' },
+].filter((c) => c.href);
+---
+<section class="contact" aria-labelledby="contact-title">
+  <Heading id="contact-title">Get in touch</Heading>
+  <p class="address"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+  {others.length > 0 && (
+    <p class="others sans">
+      Also on {others.map((c, i) => (
+        <>{i > 0 && ' and '}<a href={c.href} rel="me noopener">{c.label}</a></>
+      ))}
+    </p>
+  )}
+</section>
+
+<style>
+  .contact {
+    border-top: 1px solid var(--rule);
+    padding-top: 2rem;
+  }
+
+  .address {
+    margin: 0.75rem 0 0.5rem;
+    font-size: clamp(1.35rem, 3.4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .address a {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .others {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .others a {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+</style>

@@ -5,6 +5,7 @@ import AboutSection from '../components/about/AboutSection.astro';
 import Figure from '../components/about/Figure.astro';
 import QuickFacts from '../components/about/QuickFacts.astro';
 import SectionNav from '../components/about/SectionNav.astro';
+import Contact from '../components/Contact.astro';
 import about from '../data/about.json';
 import profile from '../data/profile.json';
 
@@ -14,8 +15,8 @@ const showPlaceholders = import.meta.env.DEV || about.showPlaceholders === true;
 const sections = (await getCollection('about', (e) => e.data.visible)).sort((a, b) => a.data.order - b.data.order);
 const allProjects = await getCollection('projects');
 
-// Hero is 01; numbered sections follow. Quote interludes are not numbered or listed.
-let n = 1;
+// Sections are numbered from 01 in the order they appear in the contents. Quote interludes are not numbered or listed.
+let n = 0;
 const numbered = sections.map((entry) => ({
   entry,
   number: entry.data.layout === 'quote' ? undefined : String(++n).padStart(2, '0'),
@@ -43,9 +44,9 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
 
   <header class:list={['hero', 'wrap', { 'has-portrait': portrait }]} id="introduction">
     <div class="hero-text">
-      <p class="kicker"><span class="num">01</span><span class="line" aria-hidden="true"></span><span>{hero.eyebrow || 'About'}</span></p>
-      <h1>{profile.name}</h1>
-      <p class="headline">{hero.headline}</p>
+      <p class="kicker"><span class="line" aria-hidden="true"></span><span>{hero.eyebrow || 'About'}</span></p>
+      <p class="who">{profile.name}</p>
+      <h1 class="headline">{hero.headline}</h1>
       {introParas.map((para) => <p class="intro">{para}</p>)}
       {hero.location && <p class="where"><span class="where-label">Based in</span> {hero.location}</p>}
     </div>
@@ -84,6 +85,10 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
       {numbered.map((s) => (
         <AboutSection entry={s.entry} number={s.number} projects={s.projects} showPlaceholders={showPlaceholders} />
       ))}
+
+      <div class="contact-wrap">
+        <Contact />
+      </div>
 
       {updated && !Number.isNaN(updated.valueOf()) && (
         <p class="updated">Last updated <time datetime={about.updated}>{fmt.format(updated)}</time></p>
@@ -124,10 +129,10 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
     background: var(--rule);
   }
 
-  h1 {
+  .who {
     font-size: 1.125rem;
     font-weight: 600;
-    letter-spacing: 0;
+    line-height: 1.15;
     margin-bottom: 1rem;
   }
 
@@ -240,6 +245,11 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
 
   /* Body with the side rail on wide screens */
   @media (min-width: 88rem) {
+    /* The side rail takes over as the contents list, so the hero index would only repeat it. */
+    .index {
+      display: none;
+    }
+
     .about-body {
       display: grid;
       grid-template-columns: minmax(0, 1fr) var(--wide) minmax(0, 1fr);
@@ -255,6 +265,19 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
 
   .facts-wrap {
     margin-top: 2.5rem;
+  }
+
+  .contact-wrap {
+    margin-top: 4rem;
+    max-width: var(--measure);
+  }
+
+  /* Line the closing block and date up with the indented section text. */
+  @media (min-width: 52rem) {
+    .contact-wrap,
+    .updated {
+      margin-left: 10.5rem;
+    }
   }
 
   .updated {

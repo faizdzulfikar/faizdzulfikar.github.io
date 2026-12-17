@@ -1,5 +1,5 @@
 ---
-// One strip of sinus rhythm, drawn once when the page loads.
+// One strip of sinus rhythm (cropped, never stretched), drawn once when the page loads.
 const W = 1200;
 const base = 60;
 const beat = 300;
@@ -23,21 +23,22 @@ for (let x = 0; x < W; x += beat) {
 }
 ---
 <div class="trace" aria-hidden="true">
-  <svg viewBox={`0 0 ${W} 90`} preserveAspectRatio="none">
+  <svg viewBox={`0 0 ${W} 90`} preserveAspectRatio="xMinYMid slice">
     <path d={d} pathLength="1" />
   </svg>
 </div>
 
 <style>
+  /* The strip keeps its proportions: narrow screens show fewer beats instead of squeezing them. */
   .trace {
     height: 5.5rem;
+    overflow: hidden;
     margin: 0 0 2.5rem;
   }
 
   svg {
     width: 100%;
     height: 100%;
-    overflow: visible;
   }
 
   path {
