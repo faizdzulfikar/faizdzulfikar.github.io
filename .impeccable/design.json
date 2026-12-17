@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T03:04:29.318370Z",
+  "title": "Design System: Faiz Dzulfikar",
+  "extensions": {
+    "colorMeta": {
+      "night-navy": {
+        "role": "neutral",
+        "displayName": "Night Navy",
+        "canonical": "#121a26",
+        "tonalRamp": [
+          "#0b1018",
+          "#121a26",
+          "#182233",
+          "#2a3648",
+          "#4a5668",
+          "#7a8596",
+          "#b4bcc7",
+          "#e6e9ee"
+        ]
+      },
+      "night-navy-raised": {
+        "role": "neutral",
+        "displayName": "Night Navy Raised",
+        "canonical": "#182233"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#e7e3da",
+        "tonalRamp": [
+          "#26241f",
+          "#3f3c35",
+          "#5b574e",
+          "#7a756b",
+          "#9c978c",
+          "#bdb8ad",
+          "#d6d2c8",
+          "#f3f1ec"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#98a2b0"
+      },
+      "rule-navy": {
+        "role": "neutral",
+        "displayName": "Rule Navy",
+        "canonical": "#2a3648"
+      },
+      "arterial-rose": {
+        "role": "primary",
+        "displayName": "Arterial Rose",
+        "canonical": "#e9a196",
+        "tonalRamp": [
+          "#3a1512",
+          "#5e211c",
+          "#86302a",
+          "#a3362e",
+          "#c85f53",
+          "#e9a196",
+          "#f3c6bf",
+          "#fbeae7"
+        ]
+      },
+      "day-ground": {
+        "role": "neutral",
+        "displayName": "Day Ground",
+        "canonical": "#f3f4f6"
+      },
+      "day-raised": {
+        "role": "neutral",
+        "displayName": "Day Raised",
+        "canonical": "#ffffff"
+      },
+      "day-ink": {
+        "role": "neutral",
+        "displayName": "Day Ink",
+        "canonical": "#18202b"
+      },
+      "day-muted": {
+        "role": "neutral",
+        "displayName": "Day Muted",
+        "canonical": "#586373"
+      },
+      "day-rule": {
+        "role": "neutral",
+        "displayName": "Day Rule",
+        "canonical": "#d5d9e0"
+      },
+      "day-arterial": {
+        "role": "primary",
+        "displayName": "Day Arterial",
+        "canonical": "#a3362e"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one page-level h1."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "About section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h2 blocks."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "h3 and project names."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Home intro and section deks."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long-form text."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates, roles, stacks, captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase section numbers and keys, sparingly."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Pull quotes and closing lines only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "trace-draw",
+        "value": "2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.2s",
+        "purpose": "One-time ECG trace draw on the home page."
+      },
+      {
+        "name": "hover-color",
+        "value": "color 0.15s",
+        "purpose": "Link and row title hovers."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity/transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), translateY(16px)",
+        "purpose": "About page scroll reveal."
+      },
+      {
+        "name": "shot-zoom",
+        "value": "transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), scale(1.02)",
+        "purpose": "Project screenshot hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "30rem"
+      },
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "44rem"
+      },
+      {
+        "name": "lg",
+        "value": "52rem"
+      },
+      {
+        "name": "xl",
+        "value": "88rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nav link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header navigation; current page gets a rose underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">About</a><a href=\"#\">Projects</a><a href=\"#\">Writing</a></nav>",
+      "css": ".ds-nav{display:flex;gap:1.1rem;font-family:'Instrument Sans Variable','Helvetica Neue',Arial,sans-serif;font-size:.9375rem;background:#121a26;padding:1rem}.ds-nav a{color:#98a2b0;text-decoration:none}.ds-nav a:hover,.ds-nav a[aria-current=page]{color:#e7e3da}.ds-nav a[aria-current=page]{text-decoration:underline;text-decoration-color:#e9a196;text-underline-offset:.35em}.ds-nav a:focus-visible{outline:2px solid #e9a196;outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Theme toggle",
+      "kind": "custom",
+      "refersTo": "theme-toggle",
+      "description": "Quiet pill that switches dark and light.",
+      "html": "<button class=\"ds-theme\" type=\"button\">Light</button>",
+      "css": ".ds-theme{font:inherit;font-family:'Instrument Sans Variable',Arial,sans-serif;font-size:.9375rem;color:#98a2b0;background:none;border:1px solid #2a3648;border-radius:999px;padding:.1rem .7rem;cursor:pointer}.ds-theme:hover{color:#e7e3da;border-color:#98a2b0}.ds-theme:focus-visible{outline:2px solid #e9a196;outline-offset:3px}.ds-theme:active{color:#e9a196}"
+    },
+    {
+      "name": "Text link",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Inline link with rose hairline underline.",
+      "html": "<p class=\"ds-p\">Read the <a href=\"#\">COHARD-PH platform</a> notes.</p>",
+      "css": ".ds-p{font-family:'Instrument Sans Variable',Arial,sans-serif;font-size:1.0625rem;line-height:1.6;color:#e7e3da;background:#121a26;padding:1rem}.ds-p a{color:inherit;text-decoration-color:#e9a196;text-decoration-thickness:1px;text-underline-offset:.2em}.ds-p a:hover{color:#e9a196}.ds-p a:focus-visible{outline:2px solid #e9a196;outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Project row",
+      "kind": "card",
+      "refersTo": "project-row",
+      "description": "Hairline-divided list row for a project.",
+      "html": "<a class=\"ds-row\" href=\"#\"><h3>COHARD-PH Research Platform</h3><p class=\"ds-sum\">A web platform for running a clinical registry.</p><p class=\"ds-meta\"><span class=\"ds-status\">In production</span><span>2026</span><span>React, Supabase</span></p></a>",
+      "css": ".ds-row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.35rem 2.5rem;padding:1.4rem 0;border-top:1px solid #2a3648;border-bottom:1px solid #2a3648;text-decoration:none;color:#e7e3da;background:#121a26;font-family:'Instrument Sans Variable',Arial,sans-serif}.ds-row h3{grid-row:span 2;margin:0;font-size:1.1875rem;font-weight:600;letter-spacing:-.015em;transition:color .15s}.ds-row:hover h3{color:#e9a196}.ds-row:focus-visible{outline:2px solid #e9a196;outline-offset:3px}.ds-sum{margin:0}.ds-meta{margin:0;display:flex;gap:.2rem 1rem;font-size:.875rem;color:#98a2b0}.ds-status{color:#e7e3da}"
+    },
+    {
+      "name": "Pull quote",
+      "kind": "custom",
+      "refersTo": "pull-quote",
+      "description": "Serif italic quote with a short rose bar.",
+      "html": "<figure class=\"ds-pq\"><blockquote><p>A short line from the About page sits here.</p></blockquote></figure>",
+      "css": ".ds-pq{margin:0;position:relative;padding:2.25rem 1rem 1rem;background:#121a26;max-width:44rem}.ds-pq::before{content:'';position:absolute;top:0;left:1rem;width:3rem;height:2px;background:#e9a196}.ds-pq blockquote{margin:0}.ds-pq p{margin:0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:2.2rem;line-height:1.12;letter-spacing:-.01em;color:#e7e3da;text-wrap:balance}"
+    },
+    {
+      "name": "Image placeholder",
+      "kind": "custom",
+      "refersTo": "image-placeholder",
+      "description": "Hatched well shown until a real image exists.",
+      "html": "<div class=\"ds-ph\"><span>Photo to come</span></div>",
+      "css": ".ds-ph{display:grid;place-items:end start;aspect-ratio:4/3;padding:1rem;border:1px solid #2a3648;background-color:#182233;background-image:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(42,54,72,.45) 14px 15px)}.ds-ph span{font-family:'Instrument Sans Variable',Arial,sans-serif;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#98a2b0}"
+    },
+    {
+      "name": "ECG trace",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature single-line trace drawn once on load.",
+      "html": "<div class=\"ds-trace\"><svg viewBox=\"0 0 400 60\" preserveAspectRatio=\"none\"><path pathLength=\"1\" d=\"M0 40 H150 L160 34 L170 40 H185 L192 46 L200 6 L208 54 L215 40 H235 L250 30 L265 40 H400\"/></svg></div>",
+      "css": ".ds-trace{height:5.5rem;background:#121a26;padding:0 1rem}.ds-trace svg{width:100%;height:100%;overflow:visible}.ds-trace path{fill:none;stroke:#e9a196;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:ds-draw 2.6s cubic-bezier(.45,0,.2,1) .2s forwards}@keyframes ds-draw{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.ds-trace path{animation:none;stroke-dashoffset:0}}"
+    },
+    {
+      "name": "Skip link",
+      "kind": "custom",
+      "refersTo": "skip-link",
+      "description": "Rose block shown on keyboard focus.",
+      "html": "<a class=\"ds-skip\" href=\"#\">Skip to content</a>",
+      "css": ".ds-skip{display:inline-block;background:#e9a196;color:#121a26;padding:.4rem .75rem;font-family:'Instrument Sans Variable',Arial,sans-serif;text-decoration:none}.ds-skip:hover{background:#f3c6bf}.ds-skip:focus-visible{outline:2px solid #e7e3da;outline-offset:3px}.ds-skip:active{background:#c85f53}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night-Shift Notebook",
+    "overview": "The site reads like the notebook a junior doctor keeps on a night shift: a dark, quiet page, warm paper-coloured text, and one arterial rose pen used sparingly for what matters. It is editorial and slightly academic, closer to a well-set personal journal than a product landing page. Structure comes from type, hairline rules and generous white space, never from cards, boxes or decoration.\n\nThe one signature mark is the ECG trace on the home page, drawn once on load, which ties the identity to cardiology without illustrations or icons. Everything else steps back so the work (projects, writing, design and video) carries the page. Dark is the default; a light \"day shift\" theme mirrors every token.",
+    "keyCharacteristics": [
+      "Dark navy ground with warm paper text; a light theme mirrors every role.",
+      "A single accent (arterial rose) for links, markers, focus and the trace.",
+      "One sans family for nearly everything; an italic serif only for pull quotes.",
+      "Hairline rules and spacing build structure; no shadows, no cards.",
+      "Narrow reading measure inside a wider frame."
+    ],
+    "rules": [
+      {
+        "name": "The One Pen Rule",
+        "body": "Rose is the only chromatic colour on the page. If something new needs emphasis, use weight, size or position before adding a second hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mirror Rule",
+        "body": "Every colour is a role token (`--bg`, `--bg-raised`, `--text`, `--muted`, `--rule`, `--accent`, `--accent-ink`, `--trace`) defined for both themes. Components use the role, never a hex value.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Is a Voice Rule",
+        "body": "The serif appears only when Faiz is speaking in a pull quote or closing line. It never sets headings, navigation or body text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Has No Shadows Rule",
+        "body": "If a surface needs separation, use a 1px rule or the raised tone, never a shadow or glow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use role tokens (`var(--accent)`, `var(--muted)`, `var(--rule)`) so both themes stay correct.",
+      "**Do** separate content with 1px `--rule` hairlines and spacing (3.5rem between blocks).",
+      "**Do** keep long-form text within the 38rem measure.",
+      "**Do** keep motion quiet: the one-time trace draw, 0.15 to 0.2s colour hovers, a 1.02 screenshot zoom on hover, and the About page's 16px fade-up reveal (0.8s, `cubic-bezier(0.2, 0.7, 0.2, 1)`). Honour `prefers-reduced-motion`.",
+      "**Do** show missing images as the hatched placeholder until real assets exist."
+    ],
+    "donts": [
+      "**Don't** add a second accent hue, gradients, glows or gradient text.",
+      "**Don't** use box shadows, cards with backgrounds, or rounded corners beyond 6px (the pill toggle excepted).",
+      "**Don't** set headings or body in Instrument Serif; it is for pull quotes and closing lines only.",
+      "**Don't** use emoji or icon sets as labels; words and the ECG trace carry the identity.",
+      "**Don't** hard-code hex values in components."
+    ]
+  }
+}
